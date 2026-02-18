@@ -1,0 +1,1171 @@
+program using oops 
+Q1
+
+#include <iostream>
+using namespace std;
+
+class Student
+{
+private:
+    string name;
+    int rollNo;
+    float marks;
+
+public:
+    // Function to input student details
+    void input()
+    {
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Roll No: ";
+        cin >> rollNo;
+
+        cout << "Enter Marks: ";
+        cin >> marks;
+    }
+
+    // Function to display student details
+    void display()
+    {
+        cout << "\nStudent Details" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Roll No: " << rollNo << endl;
+        cout << "Marks: " << marks << endl;
+    }
+};
+
+int main()
+{
+    Student s1, s2, s3;
+
+    cout << "Enter details for Student 1\n";
+    s1.input();
+
+    cout << "\nEnter details for Student 2\n";
+    s2.input();
+
+    cout << "\nEnter details for Student 3\n";
+    s3.input();
+
+    cout << "\n--- Displaying Student Information ---\n";
+    s1.display();
+    s2.display();
+    s3.display();
+
+    return 0;
+}
+
+
+
+Q2
+
+#include <iostream>
+using namespace std;
+
+class BankStudent
+{
+private:
+    int accountNumber;
+    float balance;
+
+public:
+    // Constructor
+    BankStudent(int accNo, float bal)
+    {
+        accountNumber = accNo;
+        balance = bal;
+        cout << "Constructor called for Account No: "
+             << accountNumber << endl;
+    }
+
+    // Function to display details
+    void display()
+    {
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Balance: " << balance << endl;
+    }
+
+    // Destructor
+    ~BankStudent()
+    {
+        cout << "Destructor called for Account No: "
+             << accountNumber << endl;
+    }
+};
+
+// Function to create objects
+void createAccount()
+{
+    BankStudent s1(101, 5000);
+    BankStudent s2(102, 7000);
+
+    cout << "\nInside Function\n";
+    s1.display();
+    s2.display();
+
+}   // Destructor will be called here when function ends
+
+int main()
+{
+    createAccount();
+
+    cout << "\nBack to Main Function\n";
+
+    return 0;
+}
+
+
+Q3
+
+#include <iostream>
+using namespace std;
+
+class Employee
+{
+private:
+    float salary;   // Private data member
+
+public:
+    // Setter function with validation
+    void setSalary(float s)
+    {
+        if(s >= 0)
+        {
+            salary = s;
+        }
+        else
+        {
+            cout << "Salary cannot be negative!" << endl;
+        }
+    }
+
+    // Getter function
+    float getSalary()
+    {
+        return salary;
+    }
+};
+
+int main()
+{
+    Employee emp;
+
+    emp.setSalary(50000);     // Valid salary
+    cout << "Salary: " << emp.getSalary() << endl;
+
+    emp.setSalary(-2000);     // Invalid salary
+    cout << "Salary: " << emp.getSalary() << endl;
+
+    return 0;
+}
+
+
+Q4
+
+#include <iostream>
+using namespace std;
+
+class Calculator
+{
+public:
+    // Add two integers
+    int add(int a, int b)
+    {
+        return a + b;
+    }
+
+    // Add two double numbers
+    double add(double a, double b)
+    {
+        return a + b;
+    }
+
+    // Add three integers
+    int add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+};
+
+int main()
+{
+    Calculator calc;
+
+    cout << "Sum of 2 integers: "
+         << calc.add(10, 20) << endl;
+
+    cout << "Sum of 2 doubles: "
+         << calc.add(5.5, 4.5) << endl;
+
+    cout << "Sum of 3 integers: "
+         << calc.add(1, 2, 3) << endl;
+
+    return 0;
+}
+
+
+Q5
+
+#include <iostream>
+using namespace std;
+
+// Structure for Subject
+struct Subject
+{
+    string name;
+    int marks;
+};
+
+class Student
+{
+private:
+    int roll;
+    string name;
+    Subject* subjects;   // Dynamic array of subjects
+    int n;               // Number of subjects
+
+public:
+    // Constructor
+    Student(int numSubjects = 0)
+    {
+        n = numSubjects;
+        if(n > 0)
+            subjects = new Subject[n];
+        else
+            subjects = NULL;
+    }
+
+    // Destructor
+    ~Student()
+    {
+        delete[] subjects;   // Free memory
+    }
+
+    // Input function
+    void input()
+    {
+        cout << "\nEnter Roll No: ";
+        cin >> roll;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter number of subjects: ";
+        cin >> n;
+
+        subjects = new Subject[n];   // Allocate memory
+
+        for(int i = 0; i < n; i++)
+        {
+            cout << "\nSubject " << i + 1 << " Name: ";
+            cin >> subjects[i].name;
+
+            cout << "Marks: ";
+            cin >> subjects[i].marks;
+        }
+    }
+
+    // Calculate total marks
+    int total()
+    {
+        int sum = 0;
+        for(int i = 0; i < n; i++)
+            sum += subjects[i].marks;
+        return sum;
+    }
+
+    // Calculate grade
+    char grade()
+    {
+        float avg = total() / (float)n;
+
+        if(avg >= 80) return 'A';
+        else if(avg >= 60) return 'B';
+        else if(avg >= 40) return 'C';
+        else return 'F';
+    }
+
+    // Display function
+    void display()
+    {
+        cout << "\nRoll No: " << roll;
+        cout << "\nName: " << name;
+        cout << "\nTotal Marks: " << total();
+        cout << "\nGrade: " << grade() << endl;
+    }
+};
+
+int main()
+{
+    int N;
+    cout << "Enter number of students: ";
+    cin >> N;
+
+    // Pointer to object array
+    Student* s = new Student[N];
+
+    // Input data
+    for(int i = 0; i < N; i++)
+    {
+        cout << "\nEnter details for Student " << i + 1 << endl;
+        s[i].input();
+    }
+
+    // Find topper
+    int maxTotal = -1;
+    int topperIndex = 0;
+
+    for(int i = 0; i < N; i++)
+    {
+        if(s[i].total() > maxTotal)
+        {
+            maxTotal = s[i].total();
+            topperIndex = i;
+        }
+    }
+
+    cout << "\n--- Student Details ---\n";
+    for(int i = 0; i < N; i++)
+        s[i].display();
+
+    cout << "\n--- Topper ---\n";
+    s[topperIndex].display();
+
+    // Free memory
+    delete[] s;
+
+    return 0;
+}
+
+Q6
+
+#include <iostream>
+using namespace std;
+
+// Node structure
+struct Node
+{
+    int id;
+    string name;
+    int severity;   // Higher value = higher priority
+    Node* next;
+};
+
+class PatientQueue
+{
+private:
+    Node* front;
+
+public:
+    // Constructor
+    PatientQueue()
+    {
+        front = NULL;
+    }
+
+    // Enqueue based on severity
+    void enqueue(int id, string name, int severity)
+    {
+        Node* newNode = new Node;
+        newNode->id = id;
+        newNode->name = name;
+        newNode->severity = severity;
+        newNode->next = NULL;
+
+        // If queue is empty OR new node has higher priority
+        if(front == NULL || severity > front->severity)
+        {
+            newNode->next = front;
+            front = newNode;
+        }
+        else
+        {
+            Node* temp = front;
+
+            while(temp->next != NULL &&
+                  temp->next->severity >= severity)
+            {
+                temp = temp->next;
+            }
+
+            newNode->next = temp->next;
+            temp->next = newNode;
+        }
+
+        cout << "Patient added successfully.\n";
+    }
+
+    // Dequeue (remove highest priority patient)
+    void dequeue()
+    {
+        if(front == NULL)
+        {
+            cout << "Queue is empty!\n";
+            return;
+        }
+
+        Node* temp = front;
+        cout << "Removing Patient: " << front->name << endl;
+
+        front = front->next;
+        delete temp;   // Free memory
+    }
+
+    // Display queue
+    void display()
+    {
+        if(front == NULL)
+        {
+            cout << "Queue is empty!\n";
+            return;
+        }
+
+        Node* temp = front;
+        cout << "\nPatient Queue (High to Low Severity):\n";
+
+        while(temp != NULL)
+        {
+            cout << "ID: " << temp->id
+                 << ", Name: " << temp->name
+                 << ", Severity: " << temp->severity << endl;
+            temp = temp->next;
+        }
+    }
+
+    // Destructor to free all nodes
+    ~PatientQueue()
+    {
+        while(front != NULL)
+        {
+            dequeue();
+        }
+    }
+};
+
+int main()
+{
+    PatientQueue pq;
+
+    // Demonstration
+    pq.enqueue(1, "Rahul", 3);
+    pq.enqueue(2, "Aman", 5);
+    pq.enqueue(3, "Priya", 2);
+    pq.enqueue(4, "Neha", 4);
+
+    pq.display();
+
+    cout << "\nAfter Dequeue:\n";
+    pq.dequeue();
+
+    pq.display();
+
+    return 0;
+}
+
+
+Q7
+
+#include <iostream>
+using namespace std;
+
+// Structure for Book Node
+struct BookNode
+{
+    int id;
+    string title;
+    string author;
+    bool issued;
+    BookNode* next;
+};
+
+class Library
+{
+private:
+    BookNode* head;
+
+public:
+    // Constructor
+    Library()
+    {
+        head = NULL;
+    }
+
+    // Add new book
+    void addBook(int id, string title, string author)
+    {
+        BookNode* newBook = new BookNode;
+        newBook->id = id;
+        newBook->title = title;
+        newBook->author = author;
+        newBook->issued = false;
+        newBook->next = NULL;
+
+        if(head == NULL)
+        {
+            head = newBook;
+        }
+        else
+        {
+            BookNode* temp = head;
+            while(temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newBook;
+        }
+
+        cout << "Book added successfully!\n";
+    }
+
+    // Issue book by id
+    void issueBook(int id)
+    {
+        BookNode* temp = head;
+
+        while(temp != NULL)
+        {
+            if(temp->id == id)
+            {
+                if(temp->issued)
+                    cout << "Book already issued!\n";
+                else
+                {
+                    temp->issued = true;
+                    cout << "Book issued successfully!\n";
+                }
+                return;
+            }
+            temp = temp->next;
+        }
+
+        cout << "Book not found!\n";
+    }
+
+    // Return book by id
+    void returnBook(int id)
+    {
+        BookNode* temp = head;
+
+        while(temp != NULL)
+        {
+            if(temp->id == id)
+            {
+                if(!temp->issued)
+                    cout << "Book was not issued!\n";
+                else
+                {
+                    temp->issued = false;
+                    cout << "Book returned successfully!\n";
+                }
+                return;
+            }
+            temp = temp->next;
+        }
+
+        cout << "Book not found!\n";
+    }
+
+    // Search book by title
+    void searchBook(string title)
+    {
+        BookNode* temp = head;
+
+        while(temp != NULL)
+        {
+            if(temp->title == title)
+            {
+                cout << "\nBook Found!\n";
+                cout << "ID: " << temp->id << endl;
+                cout << "Title: " << temp->title << endl;
+                cout << "Author: " << temp->author << endl;
+                cout << "Status: " 
+                     << (temp->issued ? "Issued" : "Available") 
+                     << endl;
+                return;
+            }
+            temp = temp->next;
+        }
+
+        cout << "Book not found!\n";
+    }
+
+    // Display all books
+    void displayAll()
+    {
+        if(head == NULL)
+        {
+            cout << "No books in library.\n";
+            return;
+        }
+
+        BookNode* temp = head;
+
+        cout << "\nLibrary Books:\n";
+        while(temp != NULL)
+        {
+            cout << "ID: " << temp->id
+                 << ", Title: " << temp->title
+                 << ", Author: " << temp->author
+                 << ", Status: "
+                 << (temp->issued ? "Issued" : "Available")
+                 << endl;
+
+            temp = temp->next;
+        }
+    }
+
+    // Destructor to free memory
+    ~Library()
+    {
+        while(head != NULL)
+        {
+            BookNode* temp = head;
+            head = head->next;
+            delete temp;
+        }
+    }
+};
+
+int main()
+{
+    Library lib;
+
+    // Demonstration
+    lib.addBook(1, "C++ Basics", "Bjarne");
+    lib.addBook(2, "Data Structures", "Mark");
+    lib.addBook(3, "Algorithms", "Thomas");
+
+    lib.displayAll();
+
+    cout << "\nIssuing Book ID 2\n";
+    lib.issueBook(2);
+
+    lib.displayAll();
+
+    cout << "\nReturning Book ID 2\n";
+    lib.returnBook(2);
+
+    cout << "\nSearching for 'Algorithms'\n";
+    lib.searchBook("Algorithms");
+
+    return 0;
+}
+
+
+Q8 
+
+#include <iostream>
+using namespace std;
+
+// Transaction Structure
+struct Transaction
+{
+    string type;
+    double amount;
+    string date;
+    Transaction* next;
+};
+
+class BankAccount
+{
+private:
+    int accountNo;
+    string holderName;
+    double balance;
+    Transaction* historyHead;
+
+public:
+    // Constructor
+    BankAccount(int accNo, string name, double bal)
+    {
+        accountNo = accNo;
+        holderName = name;
+        balance = bal;
+        historyHead = NULL;
+    }
+
+    int getAccountNo()
+    {
+        return accountNo;
+    }
+
+    void addTransaction(string type, double amt, string date)
+    {
+        Transaction* t = new Transaction{type, amt, date, historyHead};
+        historyHead = t;
+    }
+
+    void deposit(double amt, string date)
+    {
+        balance += amt;
+        addTransaction("Deposit", amt, date);
+    }
+
+    void withdraw(double amt, string date)
+    {
+        if(amt > balance)
+        {
+            cout << "Insufficient Balance!\n";
+            return;
+        }
+        balance -= amt;
+        addTransaction("Withdraw", amt, date);
+    }
+
+    void showBalance()
+    {
+        cout << "Account No: " << accountNo
+             << ", Name: " << holderName
+             << ", Balance: " << balance << endl;
+    }
+
+    void showHistory()
+    {
+        Transaction* temp = historyHead;
+        cout << "\nTransaction History:\n";
+        while(temp != NULL)
+        {
+            cout << temp->type << " | "
+                 << temp->amount << " | "
+                 << temp->date << endl;
+            temp = temp->next;
+        }
+    }
+
+    // Destructor
+    ~BankAccount()
+    {
+        while(historyHead != NULL)
+        {
+            Transaction* temp = historyHead;
+            historyHead = historyHead->next;
+            delete temp;
+        }
+    }
+};
+
+int main()
+{
+    int n = 2;
+
+    // Array of pointers
+    BankAccount* accounts[2];
+
+    accounts[0] = new BankAccount(101, "Rahul", 5000);
+    accounts[1] = new BankAccount(102, "Priya", 8000);
+
+    int searchAcc = 101;
+    BankAccount* found = NULL;
+
+    // Search account
+    for(int i = 0; i < n; i++)
+    {
+        if(accounts[i]->getAccountNo() == searchAcc)
+        {
+            found = accounts[i];
+            break;
+        }
+    }
+
+    if(found != NULL)
+    {
+        found->deposit(2000, "18-02-2026");
+        found->withdraw(1000, "18-02-2026");
+        found->showBalance();
+        found->showHistory();
+    }
+    else
+    {
+        cout << "Account not found!\n";
+    }
+
+    // Free memory
+    for(int i = 0; i < n; i++)
+        delete accounts[i];
+
+    return 0;
+}
+
+
+Q9
+
+#include <iostream>
+using namespace std;
+
+// Course structure
+struct Course
+{
+    string courseCode;
+    string courseName;
+    int credits;
+};
+
+class Student
+{
+private:
+    int roll;
+    string name;
+    Course* registeredCourses; // Dynamic array
+    int n;                     // Number of registered courses
+
+public:
+    // Constructor
+    Student(int r, string nm)
+    {
+        roll = r;
+        name = nm;
+        registeredCourses = NULL;
+        n = 0;
+    }
+
+    // Register courses
+    void registerCourses(int num)
+    {
+        n = num;
+        registeredCourses = new Course[n];
+        for(int i = 0; i < n; i++)
+        {
+            cout << "\nEnter Course " << i+1 << " Code: ";
+            cin >> registeredCourses[i].courseCode;
+            cout << "Name: ";
+            cin >> registeredCourses[i].courseName;
+            cout << "Credits: ";
+            cin >> registeredCourses[i].credits;
+        }
+    }
+
+    // Drop course by code
+    void dropCourse(string code)
+    {
+        int idx = -1;
+        for(int i = 0; i < n; i++)
+        {
+            if(registeredCourses[i].courseCode == code)
+            {
+                idx = i;
+                break;
+            }
+        }
+
+        if(idx == -1)
+        {
+            cout << "Course not found!\n";
+            return;
+        }
+
+        for(int i = idx; i < n-1; i++)
+            registeredCourses[i] = registeredCourses[i+1];
+
+        n--;
+        cout << "Course dropped successfully!\n";
+    }
+
+    // Show courses
+    void showCourses()
+    {
+        cout << "\nCourses for " << name << ":\n";
+        for(int i = 0; i < n; i++)
+        {
+            cout << registeredCourses[i].courseCode << " - "
+                 << registeredCourses[i].courseName
+                 << " (" << registeredCourses[i].credits << " credits)\n";
+        }
+    }
+
+    // Total credits
+    int totalCredits()
+    {
+        int total = 0;
+        for(int i = 0; i < n; i++)
+            total += registeredCourses[i].credits;
+        return total;
+    }
+
+    // Check if registered in a course
+    bool isRegistered(string code)
+    {
+        for(int i = 0; i < n; i++)
+            if(registeredCourses[i].courseCode == code)
+                return true;
+        return false;
+    }
+
+    string getName() { return name; }
+
+    ~Student()
+    {
+        delete[] registeredCourses;
+    }
+};
+
+int main()
+{
+    int numStudents = 2;
+    Student* students[2];
+
+    // Create students
+    students[0] = new Student(101, "Rahul");
+    students[1] = new Student(102, "Priya");
+
+    // Register courses
+    cout << "\nRegister courses for Rahul:\n";
+    students[0]->registerCourses(2);
+
+    cout << "\nRegister courses for Priya:\n";
+    students[1]->registerCourses(3);
+
+    // Show courses
+    students[0]->showCourses();
+    students[1]->showCourses();
+
+    // Drop a course
+    students[0]->dropCourse("CS101");
+
+    students[0]->showCourses();
+
+    // Total credits
+    cout << "\nTotal credits for Rahul: " << students[0]->totalCredits() << endl;
+
+    // Print students registered in a given course
+    string courseCode;
+    cout << "\nEnter course code to find registered students: ";
+    cin >> courseCode;
+
+    cout << "\nStudents registered in " << courseCode << ":\n";
+    for(int i = 0; i < numStudents; i++)
+    {
+        if(students[i]->isRegistered(courseCode))
+            cout << students[i]->getName() << endl;
+    }
+
+    // Free memory
+    for(int i = 0; i < numStudents; i++)
+        delete students[i];
+
+    return 0;
+}
+
+
+
+Q10
+
+
+#include <iostream>
+#include <vector>
+#include <sstream>
+using namespace std;
+
+// Structure for Directory Node
+struct DirNode
+{
+    string name;
+    bool isFile;         // true if file, false if folder
+    DirNode* child;      // first child
+    DirNode* sibling;    // next sibling
+};
+
+// Helper function to split path
+vector<string> splitPath(const string& path)
+{
+    vector<string> parts;
+    stringstream ss(path);
+    string temp;
+    while(getline(ss, temp, '/'))
+    {
+        if(!temp.empty())
+            parts.push_back(temp);
+    }
+    return parts;
+}
+
+class DirectoryTree
+{
+private:
+    DirNode* root;
+
+    // Helper to find a node by path
+    DirNode* findNode(const vector<string>& parts)
+    {
+        DirNode* current = root;
+        for(const auto& p : parts)
+        {
+            DirNode* child = current->child;
+            while(child != NULL && child->name != p)
+                child = child->sibling;
+
+            if(child == NULL)
+                return NULL;
+            current = child;
+        }
+        return current;
+    }
+
+    // Recursive delete
+    void deleteRecursively(DirNode* node)
+    {
+        if(node == NULL) return;
+
+        deleteRecursively(node->child);
+        deleteRecursively(node->sibling);
+        delete node;
+    }
+
+    // Add child to parent
+    void addChild(DirNode* parent, const string& name, bool isFile)
+    {
+        DirNode* newNode = new DirNode{name, isFile, NULL, NULL};
+
+        if(parent->child == NULL)
+            parent->child = newNode;
+        else
+        {
+            DirNode* temp = parent->child;
+            while(temp->sibling != NULL)
+                temp = temp->sibling;
+            temp->sibling = newNode;
+        }
+    }
+
+    // List children recursively
+    void listRecursively(DirNode* node, string prefix)
+    {
+        if(node == NULL) return;
+
+        cout << prefix << (node->isFile ? "[File] " : "[Folder] ") << node->name << endl;
+        listRecursively(node->child, prefix + "  ");
+        listRecursively(node->sibling, prefix);
+    }
+
+public:
+    DirectoryTree()
+    {
+        root = new DirNode{"/", false, NULL, NULL};
+    }
+
+    void createFolder(const string& path)
+    {
+        vector<string> parts = splitPath(path);
+        if(parts.empty()) return;
+
+        DirNode* parent = root;
+        for(size_t i = 0; i < parts.size()-1; i++)
+        {
+            DirNode* child = parent->child;
+            while(child != NULL && child->name != parts[i])
+                child = child->sibling;
+
+            if(child == NULL)
+            {
+                cout << "Path does not exist!\n";
+                return;
+            }
+            parent = child;
+        }
+        addChild(parent, parts.back(), false);
+    }
+
+    void createFile(const string& path)
+    {
+        vector<string> parts = splitPath(path);
+        if(parts.empty()) return;
+
+        DirNode* parent = root;
+        for(size_t i = 0; i < parts.size()-1; i++)
+        {
+            DirNode* child = parent->child;
+            while(child != NULL && child->name != parts[i])
+                child = child->sibling;
+
+            if(child == NULL)
+            {
+                cout << "Path does not exist!\n";
+                return;
+            }
+            parent = child;
+        }
+        addChild(parent, parts.back(), true);
+    }
+
+    void list(const string& path)
+    {
+        vector<string> parts = splitPath(path);
+        DirNode* node;
+        if(parts.empty())
+            node = root;
+        else
+            node = findNode(parts);
+
+        if(node == NULL)
+        {
+            cout << "Path not found!\n";
+            return;
+        }
+
+        listRecursively(node->child, "");
+    }
+
+    void deleteNode(const string& path)
+    {
+        vector<string> parts = splitPath(path);
+        if(parts.empty()) return;
+
+        DirNode* parent = root;
+        DirNode* node = root->child;
+        DirNode* prev = NULL;
+
+        for(size_t i = 0; i < parts.size(); i++)
+        {
+            prev = NULL;
+            DirNode* temp = parent->child;
+            while(temp != NULL && temp->name != parts[i])
+            {
+                prev = temp;
+                temp = temp->sibling;
+            }
+            if(temp == NULL)
+            {
+                cout << "Path not found!\n";
+                return;
+            }
+            parent = temp;
+        }
+
+        // Detach from sibling list
+        if(prev == NULL) // first child
+            parent->child = NULL;
+        else
+            prev->sibling = NULL;
+
+        // Delete node recursively
+        deleteRecursively(parent);
+        cout << "Deleted: " << path << endl;
+    }
+
+    ~DirectoryTree()
+    {
+        deleteRecursively(root);
+    }
+};
+
+int main()
+{
+    DirectoryTree dt;
+
+    dt.createFolder("/home");
+    dt.createFolder("/home/user");
+    dt.createFile("/home/user/file1.txt");
+    dt.createFile("/home/user/file2.txt");
+    dt.createFolder("/home/user/docs");
+    dt.createFile("/home/user/docs/doc1.pdf");
+
+    cout << "\nDirectory Listing of /home:\n";
+    dt.list("/home");
+
+    cout << "\nDeleting /home/user/file1.txt\n";
+    dt.deleteNode("/home/user/file1.txt");
+
+    cout << "\nDirectory Listing after deletion:\n";
+    dt.list("/home");
+
+    return 0;
+}
